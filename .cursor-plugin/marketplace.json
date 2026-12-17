@@ -1,0 +1,29 @@
+{
+  "name": "mangaflow-plugins",
+  "owner": {
+    "name": "MangaFlow"
+  },
+  "metadata": {
+    "description": "Official MangaFlow agent plugins"
+  },
+  "plugins": [
+    {
+      "name": "mangaflow-cli",
+      "source": "mangaflow-cli",
+      "description": "Operate MangaFlow canvases, episodes and the film center through the official mangaflow CLI: quotes, media generation, automatic editing, film review and exports.",
+      "version": "1.32.0",
+      "author": {
+        "name": "MangaFlow"
+      },
+      "license": "MIT",
+      "keywords": [
+        "mangaflow",
+        "manga",
+        "film",
+        "video",
+        "canvas",
+        "cli"
+      ]
+    }
+  ]
+}

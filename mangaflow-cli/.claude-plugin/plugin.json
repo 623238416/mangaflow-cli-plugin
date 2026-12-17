@@ -1,0 +1,10 @@
+{
+  "name": "mangaflow-cli",
+  "version": "1.32.0",
+  "description": "Operate MangaFlow canvases, episodes and the film center through the official CLI: model and point quotes, lowest-cost media generation, automatic editing, timeline and subtitle edits, voice changes and rereads, shot candidates, AI film review, review links and exports.",
+  "author": {
+    "name": "MangaFlow"
+  },
+  "license": "MIT",
+  "skills": "./skills"
+}

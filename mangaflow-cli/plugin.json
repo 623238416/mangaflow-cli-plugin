@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mangaflow-cli",
+  "version": "1.32.0",
+  "description": "Operate MangaFlow canvases, episodes and the film center through the official CLI: model and point quotes, lowest-cost media generation, automatic editing, timeline and subtitle edits, voice changes and rereads, shot candidates, AI film review, review links and exports.",
+  "author": {
+    "name": "MangaFlow"
+  },
+  "repository": "https://github.com/xihuilyly/mangaflow-cli-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mangaflow",
+    "manga",
+    "anime",
+    "comic",
+    "film",
+    "video",
+    "canvas",
+    "cli",
+    "media-generation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MangaFlow CLI",
+        "shortDescription": "Operate MangaFlow from the CLI",
+        "longDescription": "Drive MangaFlow from your agent: quote models and points (including lowest-cost comparison per task), generate media, run canvas and episode production, workflow batches, automatic film editing, timeline, subtitle and voice edits, shot candidates, AI film review, review links and exports. Requires the mangaflow CLI installed and logged in. Paid generation follows MangaFlow's quote-confirmation flow and reports actual billed, refunded and net points.",
+        "developerName": "MangaFlow",
+        "category": "Productivity",
+        "capabilities": [
+          "Model and point quotes",
+          "Canvas and episode production",
+          "Workflow batches",
+          "Automatic film editing",
+          "Timeline, subtitle and voice edits",
+          "AI film review",
+          "Review links and exports"
+        ],
+        "defaultPrompt": [
+          "Quote the lowest-cost video model for this shot",
+          "Create a MangaFlow canvas and generate the first episode",
+          "Cut a film automatically with subtitles and voices"
+        ]
+      },
+      "publication": {
+        "release_notes": "Initial release. Skill content level 1.32, compatible with mangaflow CLI 0.1.46+; degrades gracefully on older servers via capability checks."
+      }
+    }
+  }
+}
