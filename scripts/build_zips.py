@@ -63,6 +63,9 @@ def build_qoder_zip(out: Path) -> None:
                 zf.writestr(arc, text)
             else:
                 zf.write(path, arc)
+        icon = PLUGIN / "assets" / "icon.png"
+        if icon.is_file():
+            zf.write(icon, "assets/icon.png")
 
 
 def main() -> None:

@@ -40,7 +40,9 @@
           "Quote the lowest-cost video model for this shot",
           "Create a MangaFlow canvas and generate the first episode",
           "Cut a film automatically with subtitles and voices"
-        ]
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
       },
       "publication": {
         "release_notes": "Initial release. Skill content level 1.32, compatible with mangaflow CLI 0.1.46+; degrades gracefully on older servers via capability checks."

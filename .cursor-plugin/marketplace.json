@@ -16,6 +16,7 @@
         "name": "MangaFlow"
       },
       "license": "MIT",
+      "logo": "mangaflow-cli/assets/icon.png",
       "keywords": [
         "mangaflow",
         "manga",

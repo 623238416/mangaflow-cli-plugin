@@ -14,5 +14,6 @@
     "canvas",
     "cli"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "logo": "assets/icon.png"
 }
