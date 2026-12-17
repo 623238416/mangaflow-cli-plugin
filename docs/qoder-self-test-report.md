@@ -34,9 +34,10 @@ Agent 在收到含 “MangaFlow / 画布 / 报价 / 剪辑” 等关键词的任
 | `mangaflow auth status` | 结构化 JSON：`{"loggedIn": false, "reason": "expired"}` |
 | `mangaflow capabilities`（登录过期态） | `{"code":"CLI_TOKEN_EXPIRED","message":"CLI Token 已过期或被撤销","statusCode":401}`，Agent 按 SKILL.md 规则正确提示执行 `mangaflow login web`——负面路径行为符合规范 |
 
-## 4. 待补项
+## 4. 正向路径实测（登录后）
 
-- 登录恢复（`mangaflow login web`）后的正向路径读回（`mangaflow capabilities` 结构化输出）将在测试账号就绪后补充。
+- `mangaflow login web`（设备码网页授权）→ `{"loggedIn": true, "workspace": {"id": "X6F6VQPH", "name": "mangaflow"}, "expiresAt": "2026-12-17T15:26:22.536Z"}`
+- `mangaflow capabilities` → 结构化能力清单（节选）：`{"apiVersion": "1", "webBaseUrl": "https://mangaflow.cn", "features": {"canvas": true, "canvasPipeline": true, "canvasTools": true, "workflowBatch": true, "workflowBatchControls": true, "workflowRunHistory": true, "workflowScriptImport": true, "filmCenter": "cloud", …}}`
 - 付费生成操作（消耗积分）未在本自测中执行；技能的报价确认与积分汇报流程已在 SKILL.md 与命令参考中定义并抽查。
 
 ## 5. 合规声明
