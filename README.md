@@ -8,7 +8,7 @@ Official MangaFlow home for the plugin: this repository. The same package is als
 
 | Client | Install |
 | --- | --- |
-| **Claude Code** | `/plugin marketplace add xihuilyly/mangaflow-cli-plugin` → install `mangaflow-cli` from the `mangaflow-plugins` marketplace |
+| **Claude Code** | `/plugin marketplace add 623238416/mangaflow-cli-plugin` → install `mangaflow-cli` from the `mangaflow-plugins` marketplace |
 | **ChatGPT / Codex** | Once listed in the Plugins Directory, search "MangaFlow". For local testing: unzip `dist/openai/mangaflow-cli-v1.32.0.zip` into a folder and add it via a personal marketplace (`~/.agents/plugins/marketplace.json`) or `codex plugin marketplace add ./…` |
 | **Cursor / Grok Build** | Add this repository as a plugin source (`.cursor-plugin/marketplace.json` lists the plugin); marketplace listing submitted via cursor.com/marketplace/publish |
 | **ZCode** | Add this repository root as a plugin marketplace (`marketplace.json` lists the plugin) |
