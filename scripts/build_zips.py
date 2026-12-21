@@ -36,11 +36,59 @@ def build_openai_zip(out: Path) -> None:
                 zf.write(path, rel.as_posix())
 
 
+# Qoder review rejects packages that reference other agent platforms
+# ("off-site platform guidance"). Strip host-specific (WorkBuddy) guidance
+# in the Qoder package only; the repo source keeps it for other hosts.
+QODER_SANITIZE = [
+    # CHANGELOG.md — drop sentences that mention other-platform packaging.
+    (
+        re.compile(r" WorkBuddy packages the same guides\."),
+        "",
+    ),
+    (
+        re.compile(r" The WorkBuddy skill points at the canvas reference\."),
+        "",
+    ),
+    # commands/account.md — generic login example instead of a host-specific one.
+    (
+        re.compile(
+            r"mangaflow login web --no-open --timeout 300 --client-name WorkBuddy"
+        ),
+        "mangaflow login web --no-open --timeout 300 --client-name MyHost",
+    ),
+    (
+        re.compile(
+            r"WorkBuddy uses `authWaitForExit:true` so this process can poll"
+        ),
+        "Hosts that pass `authWaitForExit:true` can poll",
+    ),
+    (
+        re.compile(
+            r"WorkBuddy uses its own profile plus an explicit `--api-base-url`"
+        ),
+        "Hosts that manage their own credentials can use a dedicated profile plus an explicit `--api-base-url`",
+    ),
+    (
+        re.compile(r"for hosts such as WorkBuddy that manage their own Skill"),
+        "for hosts that manage their own Skill",
+    ),
+]
+
+
+def sanitize_qoder(text: str, arc: str) -> str:
+    for pattern, repl in QODER_SANITIZE:
+        text = pattern.sub(repl, text)
+    if "WorkBuddy" in text:
+        raise SystemExit(f"ERROR: 'WorkBuddy' still present in Qoder package file: {arc}")
+    return text
+
+
 def build_qoder_zip(out: Path) -> None:
     """Qoder expects resources under references/, scripts/ and assets/.
 
     commands/ -> references/commands/, examples/ -> references/examples/,
-    with all in-doc links rewritten accordingly.
+    with all in-doc links rewritten accordingly. Other-platform guidance is
+    sanitized out (see QODER_SANITIZE).
     """
     out.parent.mkdir(parents=True, exist_ok=True)
     rewrite = [
@@ -60,6 +108,7 @@ def build_qoder_zip(out: Path) -> None:
                 text = path.read_text(encoding="utf-8")
                 for pattern, repl in rewrite:
                     text = pattern.sub(repl, text)
+                text = sanitize_qoder(text, arc)
                 zf.writestr(arc, text)
             else:
                 zf.write(path, arc)
