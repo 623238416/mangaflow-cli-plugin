@@ -14,6 +14,8 @@ Official MangaFlow home for the plugin: this repository. The same package is als
 | **ZCode** | Add this repository root as a plugin marketplace (`marketplace.json` lists the plugin) |
 | **Qoder** | `dist/qoder/mangaflow-cli-skill-v1.32.0.zip` — upload via 发布中心 → 我的扩展 → 开始发布 → 技能 |
 | **Trae** | `npx skills add 623238416/mangaflow-cli-plugin` (or copy `mangaflow-cli/skills/mangaflow-cli/` into the `trae/skills` directory; Trae reads the same SKILL.md format) |
+| **ModelScope 魔搭** | Listed at [modelscope.cn/skills/chouka/mangaflow-cli](https://modelscope.cn/skills/chouka/mangaflow-cli) (auto-synced from this repo; usable by OpenClaw / QoderWork / WorkBuddy and other Skills-compatible clients) |
+| **ClawHub (OpenClaw)** | `clawhub skill install mangaflow-cli` — published at clawhub.ai (auto-published via the clawhub CLI) |
 | **Any agent with the skills CLI** | `npx skills add 623238416/mangaflow-cli-plugin` — listed on [skills.sh](https://www.skills.sh/) |
 | **Other SKILL.md-compatible agents** (Gemini CLI, Windsurf, Roo, Cline) | Copy `mangaflow-cli/skills/mangaflow-cli/` into your client's skills directory |
 
